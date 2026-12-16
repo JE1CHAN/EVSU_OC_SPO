@@ -1,12 +1,15 @@
 <?php
-session_start();
-if (!isset($_SESSION['user_id'])) {
-    header("Location: auth/login.php");
+
+require_once __DIR__ . '/config/db.php';
+
+if (empty($_SESSION['user_id'])) {
+    header('Location: auth/login.php');
     exit;
 }
-if ($_SESSION['role'] === 'admin') {
-    header("Location: admin/dashboard.php");
+
+if (($_SESSION['role'] ?? '') === 'admin') {
+    header('Location: admin/dashboard.php');
 } else {
-    header("Location: member/dashboard.php");
+    header('Location: member/dashboard.php');
 }
 exit;
